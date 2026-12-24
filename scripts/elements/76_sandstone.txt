@@ -1,0 +1,5 @@
+#! element-ascii v1
+#
+# 砂岩（sandstone）—— 沙漠地下与海洋盆地的岩层
+# 比石头软一点（hard=0.6），颜色偏暖，让沙漠洞穴和普通洞穴一眼可分。
+/sandstone/solid/C6A876/2200/20/1/1/0.6/0/0/air/0/0/0.6/0/0/mineral

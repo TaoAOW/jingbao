@@ -1,0 +1,160 @@
+# 《夕阳箫鼓》（改编 · v3 中庸版）—— 晶胞 ASCII 记谱
+#
+# 原曲：琵琶古曲《夕阳箫鼓》（近代改编曲《春江花月夜》即脱胎于此）。
+# 本文件取「江楼钟鼓」开篇主题（1=G，2/4，多谱源一致的简谱），
+# 按 8-bit 音色改编：bpm 66 慢板，15 小节，尾部回到 A4 可无缝循环。
+#
+# 主题（简谱 1=G）：
+#   666i26 | 5 5.6 | 5 5 612 | 3 - | 3 23 5 35 | 6. i 2.3 |
+#   i 23 216 | 5 5.1 | 612 6152 | 3 - | 361 5653 2 | 3.5 6561 | 232 1231 2
+#
+# 音色分工：
+#   lead  三角波 = 箫（主旋律，最响的声部）
+#   xiao  同一旋律 detune +6 音分 = 箫的「空气感」叠层
+#   bass  三角波短音 = 低音脉动（每拍一次，响完即断）
+#   gu    三角波 G1 短促低频 = 鼓身（每小节第 1 拍）
+#   skin  噪声短衰减 = 鼓皮（每拍轻点，长音小节只点第 1 拍）
+#
+# 版本沿革（听感反馈驱动的混音课）：
+#   v1：低音每小节垫 2.2s 长音 + 鼓每小节一敲 → 「不间断地响，糊，挤占主旋律」；
+#   v2：低音缩到每两小节一次、鼓只剩 4 下 → 「无力，像甲沟炎截脚趾」；
+#   v3（本版）取中庸：
+#     * 低音回到**每拍**，但每次只有 2 格短触（decay 0.3 响完即断）——
+#       有低频重量、有律动，但绝不「不间断」；
+#     * 鼓恢复每小节脉动：鼓身每小节第 1 拍、鼓皮每拍轻点，
+#       长音小节（4/8/10/12）鼓皮退场只留第 1 拍，给旋律留呼吸；
+#     * 主旋律 0.56 仍是全场最响 —— 谁最响谁就是主角；
+#     * 鼓身/鼓皮 0.5/0.22，比 v1 的 0.85/0.45 收敛，不再压过箫。
+
+### meta
+bpm = 66
+steps = 4
+sample_rate = 44100
+volume = 1.0
+title = 夕阳箫鼓
+
+# ---- 主旋律（箫，最响） ----
+### track lead
+wave = triangle
+volume = 0.56
+attack = 0.012
+decay = 0.55
+# 第 1 小节：666i26
+notes = E5 - E5 E5 G5 - A4 E5
+# 第 2 小节：5 5.6
+notes = D5 - - - D5 - - E5
+# 第 3 小节：5 5 612
+notes = D5 - D5 - E5 G4 A4 -
+# 第 4 小节：3 -
+notes = B4 - - - - - - -
+# 第 5 小节：3 23 5 35
+notes = B4 - A4 B4 D5 - B4 D5
+# 第 6 小节：6. i 2'. 3'
+notes = E5 - - G5 A5 - - B5
+# 第 7 小节：i 2'3' 2' i 6
+notes = G5 - A5 B5 A5 - G5 E5
+# 第 8 小节：5 5.1
+notes = D5 - - - D5 - - G4
+# 第 9 小节：612 6152
+notes = E5 G4 A4 E5 G4 D5 A4 -
+# 第 10 小节：3 -
+notes = B4 - - - - - - -
+# 第 11 小节：361 5653
+notes = B4 E5 G4 D5 E5 D5 B4 -
+# 第 12 小节：2 - 3
+notes = A4 - - - - - B4 -
+# 第 13 小节：3.5 6561
+notes = B4 - - D5 E5 D5 E5 G4
+# 第 14 小节：2321
+notes = A4 - B4 - A4 - G4 -
+# 第 15 小节：2312（回到 A4，接第 1 小节 E5 循环）
+notes = A4 - B4 - G4 - A4 -
+
+# ---- 箫的空气感叠层（同旋律，微失谐） ----
+### track xiao
+wave = triangle
+volume = 0.14
+attack = 0.012
+decay = 0.7
+detune = 6
+notes = E5 - E5 E5 G5 - A4 E5
+notes = D5 - - - D5 - - E5
+notes = D5 - D5 - E5 G4 A4 -
+notes = B4 - - - - - - -
+notes = B4 - A4 B4 D5 - B4 D5
+notes = E5 - - G5 A5 - - B5
+notes = G5 - A5 B5 A5 - G5 E5
+notes = D5 - - - D5 - - G4
+notes = E5 G4 A4 E5 G4 D5 A4 -
+notes = B4 - - - - - - -
+notes = B4 E5 G4 D5 E5 D5 B4 -
+notes = A4 - - - - - B4 -
+notes = B4 - - D5 E5 D5 E5 G4
+notes = A4 - B4 - A4 - G4 -
+notes = A4 - B4 - G4 - A4 -
+
+# ---- 低音脉动（每拍一次短触：有声有断，不垫长音） ----
+### track bass
+wave = triangle
+volume = 0.42
+attack = 0.008
+decay = 0.3
+notes = G2 - . . G2 - . .
+notes = G2 - . . G2 - . .
+notes = D3 - . . D3 - . .
+notes = B2 - . . B2 - . .
+notes = B2 - . . B2 - . .
+notes = E3 - . . E3 - . .
+notes = A2 - . . A2 - . .
+notes = D3 - . . D3 - . .
+notes = E3 - . . E3 - . .
+notes = B2 - . . B2 - . .
+notes = B2 - . . B2 - . .
+notes = A2 - . . A2 - . .
+notes = E3 - . . E3 - . .
+notes = A2 - . . A2 - . .
+notes = A2 - . . A2 - . .
+
+# ---- 鼓身（每小节第 1 拍；末小节加两下鼓花） ----
+### track gu
+wave = triangle
+volume = 0.5
+attack = 0.001
+decay = 0.14
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - . . . .
+notes = G1 - - - G1 - G1 -
+
+# ---- 鼓皮（每拍轻点；长音小节 4/8/10/12 只点第 1 拍，留呼吸） ----
+### track gu_skin
+wave = noise
+volume = 0.22
+attack = 0.001
+decay = 0.05
+notes = C4 - - - C4 - - -
+notes = C4 - - - C4 - - -
+notes = C4 - - - C4 - - -
+notes = C4 - - - . . . .
+notes = C4 - - - C4 - - -
+notes = C4 - - - C4 - - -
+notes = C4 - - - C4 - - -
+notes = C4 - - - . . . .
+notes = C4 - - - C4 - - -
+notes = C4 - - - . . . .
+notes = C4 - - - C4 - - -
+notes = C4 - - - . . . .
+notes = C4 - - - C4 - - -
+notes = C4 - - - C4 - - -
+notes = C4 - - - C4 - C4 -

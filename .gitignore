@@ -1,0 +1,48 @@
+# Rust build output
+/target/
+**/target/
+
+# Local/generated bundles and caches
+/.tmp/
+/dist/
+/.cargo/
+/agents/
+**/.cache/
+**/node_modules/
+**/upstream/
+/.vscode/
+/records/
+
+# Packaged binaries and installers
+*.exe
+*.dll
+*.so
+*.dylib
+*.hap
+*.apk
+*.aab
+*.zip
+*.7z
+*.rar
+*.jar
+*.hsp
+*.pyc
+__pycache__/
+*-save*.bin
+
+# Signing material and local credentials
+*.pem
+*.p12
+*.pfx
+*.key
+*.keystore
+*.jks
+*.env
+*.env.*
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+

@@ -1,0 +1,60 @@
+Ark Launcher 2.2.0 手机版
+
+一、这是什么
+
+Ark Launcher 是像素工厂（Mindustry）在 HarmonyOS 上的启动器与数据管理工具。
+
+应用市场版本在手机上仅提供数据管理功能；这一份包含游戏运行时，
+手机上可以完整运行游戏。这是两者的唯一区别。
+
+包内 4 个文件，均未签名，需要自行签名后安装。
+
+  core_oss-default-unsigned.hsp      开源核心
+  core_internal-default-unsigned.hsp      闭源核心
+  entry-public-unsigned.hap      主界面
+  runtime-public-unsigned.hap      游戏运行时（166 MB）
+
+二、设备要求
+
+仅支持手机，系统 HarmonyOS 6.1.1（API 24）及以上。
+
+本包与平板、2in1 版本不通用；那类设备请从应用市场安装。
+
+三、安装
+
+用侧载工具安装。工具会登录华为账号、自动注册设备、签发调试证书，
+并完成安装，无需手动准备证书或 Profile。
+
+  小白调试助手   https://github.com/likuai2010/auto-installer
+  HoKit          https://sydxky.cn/install-hokit
+  HapKit         https://sydxky.cn/install-tools.php
+
+手机需先开启开发者模式与 USB 调试。
+
+四、安装顺序
+
+依赖顺序固定：
+
+  1. core_oss-default-unsigned.hsp
+  2. core_internal-default-unsigned.hsp
+  3. entry-public-unsigned.hap
+  4. runtime-public-unsigned.hap
+
+顺序错会报 dependent module does not exist。多数工具会自行决定推送顺序，
+若出现该错误，按上面四步分四次安装即可。
+
+五、与应用市场版本的关系
+
+两者包名相同、签名不同，不能并存。
+
+安装前需要先卸载应用市场版本。卸载会清除应用沙箱内的存档、模组、
+蓝图与游戏包；需要保留时，先打开「管理 - 实例」，用「导出整合包」
+把这些内容导出到文件，装好之后再用「导入整合包」恢复。
+
+六、版本
+
+versionName 2.2.0
+
+七、反馈
+
+请通过应用内「关于」页面联系作者。

@@ -1,0 +1,6 @@
+#! element-ascii v1
+#
+# 酸（acid）—— 靠反应规则实现「腐蚀」
+# 自身只是密度 1100 的普通液体（会沉在水下）；溶解石/沙/木/植物的规则
+# 都在 reactions/10_classic.py 里声明。元素管「我是什么」，反应管「和谁在一起会怎样」。
+/acid/liquid/7CE058/1100/16/2/1/0.6/7/0/air/0/0/0.5/0/0/liquid,acid,corrosive

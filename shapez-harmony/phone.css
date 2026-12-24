@@ -1,0 +1,78 @@
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#ingame_Canvas,.building,#touchTools,#bpTools,.touchAction{touch-action:none}
+#touchTools,#bpTools,#touchMenu{display:flex;align-items:center;gap:6px;position:fixed;z-index:115;pointer-events:auto;font:500 13px/1.4 system-ui,sans-serif}
+#state_InGameState{--tool-drop:min(9vh,38px);--zone-width:clamp(100px,16vw,165px);--zone-right:max(10px,env(safe-area-inset-right,0px))}
+#touchMenu{bottom:max(17px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#253446;gap:14px;white-space:nowrap;background:#ffffffd9;border-radius:10px;padding:5px 6px 5px 14px}
+button.touchAction{background:#334254eb;color:white;font:600 13px/1 system-ui,sans-serif;letter-spacing:1px;min-width:51px;height:38px;padding:0 9px;border:1px solid #ffffff47;box-shadow:0 2px 5px #1c273324;border-radius:9px;cursor:pointer;pointer-events:auto}
+button.touchAction[aria-pressed=true]{background:#bd392a}
+button.touchAction:active{background:#256d9e;transform:translateY(1px)}
+#state_InGameState:has(.modalDialogParent:not(:empty)) :is(#touchTools,#bpTools,#phoneDemolish){display:none}
+#state_InGameState .ingame_buildingsToolbar{bottom:max(9px,env(safe-area-inset-bottom));scale:1.26;transform-origin:left bottom}
+#state_MainMenuState :is(.modsButton,.steamSso,.sideContainer,.socialLinks),#ll_standalone{display:none!important}
+#state_MainMenuState .mainWrapper{grid-template-columns:auto!important;width:auto!important}
+#state_MainMenuState .mainContainer{min-width:min(420px,73vw);max-height:58vh}
+#state_MainMenuState .savegamesNone{font:14px/1.6 system-ui,sans-serif}
+#state_MainMenuState .importButton{min-height:32px}
+#ingame_HUD_InteractiveTutorial{font-size:12px!important;width:134px!important;bottom:56px!important;left:max(8px,env(safe-area-inset-left))!important}
+#ingame_HUD_InteractiveTutorial .desc,#ingame_HUD_InteractiveTutorial .title{font-size:12px!important;line-height:1.35!important}
+@media(orientation:portrait) and (max-width:700px){body::after{content:"请旋转手机，横屏游玩";position:fixed;inset:0;display:grid;place-content:center;background:#273445;color:white;font:600 19px system-ui;z-index:999999;pointer-events:all}}
+@media(max-height:355px){#ingame_HUD_InteractiveTutorial .helperGif{display:none!important}#touchMenu{bottom:5px;font-size:11px}.ingame_buildingsToolbar{scale:1.1!important}}
+
+#state_MainMenuState .mainContainer .buttons .outer{grid-template-rows:1fr 1fr}
+#state_MainMenuState .mainContainer[data-savegames="0"] .buttons .outer{grid-template-rows:1fr}
+#state_MainMenuState .buttons .outer button{font:600 14px/1.1 system-ui;min-height:37px}
+#state_MainMenuState .mainContainer .savegamesNone{font:14px/1.6 system-ui;color:#425369}
+#state_MainMenuState .mainContainer .buttons :is(.continueButton,.playButton){font-size:19px;min-height:54px}
+#state_InGameState #ingame_HUD_PlacementHints{top:6px;right:calc(var(--zone-width) + var(--zone-right) + 10px);max-width:29vw;pointer-events:none}
+#ingame_HUD_PlacementHints :is(.hotkey,.buildingImage,.description .text){display:none!important}
+#ingame_HUD_PlacementHints .buildingLabel{font-size:12px!important}
+#ingame_HUD_GameMenu .button{min-width:30px;min-height:30px}
+#ingame_HUD_InteractiveTutorial .helperGif{width:100%!important;background-size:contain!important}
+#ingame_HUD_TutorialHints{display:none!important}
+#state_InGameState{
+  --left-tools:calc(5px + env(safe-area-inset-left,0px));
+  --bp-top:calc(10px + var(--tool-drop) + env(safe-area-inset-top,0px));
+  --del-bottom:calc(15px + env(safe-area-inset-bottom,0px));
+}
+#bpTools{z-index:150;left:var(--left-tools);top:var(--bp-top)}
+#bpPanel:not([hidden]){
+  position:absolute;left:0;top:calc(100% + 5px);width:100%;box-sizing:border-box;
+  max-height:calc(100vh - var(--bp-top) - var(--del-bottom) - 112px);
+  display:flex;flex-direction:column;gap:3px;overflow-y:auto;touch-action:pan-y;scrollbar-width:none;
+}
+#bpTools>button[data-status]:after{content:attr(data-status);display:block;letter-spacing:0;font:500 11px/15px system-ui,sans-serif;margin-top:2px;white-space:nowrap}
+#bpPanel button{width:100%;height:35px;min-height:24px;flex:0 1 35px;touch-action:pan-y;white-space:nowrap;box-shadow:none}
+#bpPanel button:disabled{background:#435466aa;color:#ffffffa6}
+#bpTools button[aria-expanded=true],#bpPanel button[aria-pressed=true]{background:#087d93}
+#state_InGameState:has(#bpPanel:not([hidden])) #ingame_HUD_PinnedShapes{left:calc(var(--left-tools) + 87px)}
+
+#touchTools[hidden],#bpPanel button[hidden],#ingame_HUD_PlacerVariants .explanation{display:none!important}
+#touchTools{
+  z-index:150;right:var(--zone-right);width:var(--zone-width);
+  top:max(47px,calc(39px + env(safe-area-inset-top,0px)));bottom:max(10px,env(safe-area-inset-bottom,0px));
+  display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:3px;
+}
+#touchTools button{
+  width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:16px;color:#fff;background:#243c50a6;border-radius:12px;box-shadow:none;
+  text-shadow:0 1px 3px #18283955;
+}
+#touchTools button svg{width:23px;height:23px;pointer-events:none}
+#touchTools [data-action=rotate]{background:#116877bf}
+#touchTools button:active{background:#12859a}
+#touchTools button:disabled{opacity:.42}
+#state_InGameState #ingame_HUD_PlacerVariants{
+  right:calc(var(--zone-right) + var(--zone-width) + 10px);top:auto;bottom:max(65px,19vh);
+}
+#ingame_HUD_PlacerVariants .variant{min-width:34px;min-height:34px;justify-content:center;align-items:center}
+#bpTools>button,#phoneDemolish{font-size:17px;height:50px;min-width:76px;border-radius:13px}
+#phoneDemolish{z-index:150;position:fixed;left:var(--left-tools);bottom:var(--del-bottom)}
+@media(max-width:760px){
+
+ #touchTools{bottom:max(58px,env(safe-area-inset-bottom,0px))}
+}
+
+@media(max-height:370px){
+ #state_InGameState{--bp-top:calc(7px + env(safe-area-inset-top,0px));--del-bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+ #bpPanel:not([hidden]){gap:2px}
+}

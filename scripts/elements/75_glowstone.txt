@@ -1,0 +1,6 @@
+#! element-ascii v1
+#
+# 辉光石（glowstone）—— 地下深处与地狱的灯
+# glow=1.0 是本项目最亮的数据值：渲染层把它的暖黄色晕染到周围 2 格，
+# 形成「石头本身在发光」的效果。
+/glowstone/solid/E8A94E/2400/14/1/1/0.6/0/0/air/0/0/0.6/0/0.7/mineral,glow,hot

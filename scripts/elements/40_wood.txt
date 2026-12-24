@@ -1,0 +1,6 @@
+#! element-ascii v1
+#
+# 木头（wood）—— 固体燃料
+# 燃烧概率写在反应表里：fire + wood → fire + fire, chance=0.045。
+# 这是「慢慢烧」的正确表达方式——每次判定只烧一格，火沿着木头缓慢爬行。
+/wood/solid/7A5630/700/20/1/1/0.6/0/0/air/0.4/0/0.5/0/0/organic,fuel

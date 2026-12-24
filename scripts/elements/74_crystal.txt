@@ -1,0 +1,6 @@
+#! element-ascii v1
+#
+# 水晶（crystal）—— 水晶洞穴的发光矿簇
+# glow=0.7 比荧光菇暗一点，但成片出现时整条洞壁都是青色的。
+# hard=0.9 留给以后的挖掘逻辑。
+/crystal/solid/3E7C86/2600/18/1/1/0.6/0/0/air/0/0/0.9/0/0.3/mineral,crystal,glow

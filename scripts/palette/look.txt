@@ -1,0 +1,121 @@
+#! look-ascii v1
+#
+# 外观表 —— 「明暗怎么变成颜色」写在这里，不写在代码里。
+#
+# 渲染时每格先算出一个明暗系数 lum（1.0 = 无遮挡的受光面，越小越暗），
+# 然后到 ### ramp 里按 lum 插值出一份「光」，乘上材质的固有色。
+# 所以：**改这张表 = 换整套画面气质**，改元素表 = 换单个材质。
+#
+# 用法：
+#   * active = <名字>  选下面哪一套生效（也可以不写，默认用第一套）；
+#   * 存盘后在游戏里按 F5，立刻生效，不用重编译；
+#   * 想试别的气质就加一个 ### look，改 active 一个字。
+#
+# ramp 每行： <明暗系数> <RRGGBB>
+#   * 系数必须严格递增，至少两行；两头之外取端点值（不外推）；
+#   * 颜色是「光」的颜色，不是最终颜色。深蓝 = 冷影，暖白 = 暖光；
+#   * posterize = false 会把明暗量化到这些档位上（雨世界那种硬阶梯感）。
+
+active = dusk
+
+# ---------------------------------------------------------------------------
+# dusk：黄昏 / 洞穴——冷影 + 暖光。默认用的就是这套。
+# ---------------------------------------------------------------------------
+### look dusk
+gain = 1.25
+ao = 0.06
+rim_up = 0.13
+rim_side = -0.02
+rim_down = -0.16
+mottle = 1.0
+grain = 1.0
+depth_start = 150
+depth_slope = 0.0011
+depth_floor = 0.42
+sky_top = 0B0F1E
+sky_horizon = 33384F
+sky_curve = 2.0
+posterize = false
+ambient = 0.52
+cave = 1E2232
+water_dim = 2
+sun_x = -1
+sun_y = -1
+sun_len = 22
+bounce = 0.2
+sky_shadow = 0.6
+
+### ramp
+0.28 2A3350
+0.42 4E5870
+0.56 8A8B84
+0.74 C8B99E
+1.02 FFE3B0
+
+# ---------------------------------------------------------------------------
+# noon：白天 / 明亮的洞穴——中性偏亮，暗部不死黑，适合看清地形结构。
+# ---------------------------------------------------------------------------
+### look noon
+gain = 1.4
+ao = 0.05
+rim_up = 0.10
+rim_side = -0.02
+rim_down = -0.12
+mottle = 0.8
+grain = 0.8
+depth_start = 220
+depth_slope = 0.0007
+depth_floor = 0.62
+sky_top = 26384F
+sky_horizon = 7E94AD
+sky_curve = 1.6
+posterize = false
+ambient = 0.75
+cave = 262A3A
+water_dim = 2
+sun_x = 0
+sun_y = -1
+sun_len = 12
+bounce = 0.5
+sky_shadow = 0.85
+
+### ramp
+0.35 4A5468
+0.55 7A8290
+0.72 A6A8AC
+0.90 D2CEC2
+1.15 FFF4DE
+
+# ---------------------------------------------------------------------------
+# abyss：地狱深处——色相更窄、压得更狠，只有发光的和岩浆能亮出来。
+# ---------------------------------------------------------------------------
+### look abyss
+gain = 1.1
+ao = 0.07
+rim_up = 0.08
+rim_side = -0.03
+rim_down = -0.20
+mottle = 1.1
+grain = 1.2
+depth_start = 60
+depth_slope = 0.0022
+depth_floor = 0.22
+sky_top = 05060C
+sky_horizon = 151A2C
+sky_curve = 2.4
+posterize = false
+ambient = 0.52
+cave = 12141E
+water_dim = 3
+sun_x = -1
+sun_y = -1
+sun_len = 26
+bounce = 0.18
+sky_shadow = 0.55
+
+### ramp
+0.30 151B33
+0.50 2A3350
+0.70 4E5470
+0.90 8E8676
+1.15 EFC98A

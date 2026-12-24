@@ -1,0 +1,25 @@
+# UI 提示音 —— 按 B 加史莱姆时会响
+#
+# 格式说明见 scripts/chiptune.py 顶部，或 docs/ASCII音频规范.md。
+# 改完按 F5 立刻生效，不用重新编译。
+
+### meta
+bpm = 300
+steps = 4
+sample_rate = 44100
+title = 提示音
+
+### track lead
+wave = pulse
+duty = 0.25
+volume = 0.40
+attack = 0.001
+decay = 0.055
+notes = E5 E5 | G5 - | - .
+
+### track shimmer
+wave = triangle
+volume = 0.22
+attack = 0.001
+decay = 0.10
+notes = . . | . . | B5 -

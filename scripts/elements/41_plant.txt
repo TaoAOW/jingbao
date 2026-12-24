@@ -1,0 +1,5 @@
+#! element-ascii v1
+#
+# 植物（plant）—— 易燃的固体
+# 和木头基本一样，只是更易燃（反应表里 chance 更高），也是病毒现成的宿主。
+/plant/solid/4EA24A/400/28/1/1/0.6/0/0/air/0.8/0/0.15/0/0/organic,fuel,alive

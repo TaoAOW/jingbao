@@ -1,0 +1,56 @@
+[package]
+name = "jingbao"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "晶胞 / Jingbao —— Noita 风格像素元胞沙盒引擎（Rust + Bevy 内核，Python 胶水脚本层）"
+
+[dependencies]
+# 只启用 2D 渲染链 + UI + 音频。
+#
+# * UI 走 `bevy_ui`：`Text2d` 的字号是世界单位，会被相机缩放一起放大，
+#   小字号放大后必然糊掉，HUD 和面板必须用屏幕空间的 UI 文本。
+# * 音频走 `bevy_audio` + `wav`（底层是 rodio 0.22 + cpal + hound）。
+#   `wav` 这条很关键：它对应 `rodio/hound`，而 hound 在本机 cargo 缓存里；
+#   rodio 的 `symphonia-*` 解码器没有缓存，离线拉不到，所以只能走 hound。
+bevy = { version = "0.19.1", default-features = false, features = [
+    "2d",
+    "ui_api",
+    "ui_bevy_render",
+    # 这个**不是可选项**：`Interaction`（按钮的悬停/按下状态）是由
+    # bevy_picking 的 UI 后端驱动的，而它只在 `ui_picking` 打开时才被注册。
+    # 少了它，UI 会正常渲染、脚本 UI 的事件模型也完全正常，但**鼠标点不动**——
+    # 而且不会有任何报错：`Interaction` 停在创建时的 None 再也不变。
+    "ui_picking",
+    "bevy_audio",
+    "wav",
+] }
+# 嵌入 CPython：让 Rust 内核直接加载并执行 scripts/ 下的 .py 元素与规则定义
+pyo3 = { version = "0.27.2", features = ["auto-initialize"] }
+
+# 这一条**我们不直接调用**，加它纯粹为了打开 `logging` feature。
+#
+# 背景：Bevy 精简构建下 ICU4X 没有中文分词模型，parley 每次给 CJK 文本找断行
+# 都会失败一次并报警。问题在于 icu_provider 的 `logging` feature 关掉时，它会
+# 把日志宏 shim 成裸的 std::eprintln（见 icu_provider/src/lib.rs 的 `pub mod log`）：
+#
+#     pub use std::eprintln as warn;
+#
+# 于是这些消息绕过 tracing、绕过 RUST_LOG、绕过 Bevy 的 LogPlugin，
+# 以**无前缀**的形式直接灌进 stderr —— 实测十几秒上万条，把有用的日志全冲掉。
+#
+# 打开 `logging` 之后它改用真正的 `log` crate，Bevy 的 LogTracer 会把它并进
+# tracing，于是 main.rs 里 LogPlugin 的 `icu_provider=off` 就能精确关掉它。
+icu_provider = { version = "2.3", features = ["logging"] }
+
+[profile.dev]
+# 元胞自动机是热点，debug 下也需要基本优化，否则跑不满 60 FPS
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

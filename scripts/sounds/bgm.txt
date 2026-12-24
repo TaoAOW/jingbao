@@ -1,0 +1,36 @@
+# 背景音乐 —— 4 小节循环（Am - F - C - G）
+#
+# 这是「循环播放」的演示：scripts/hooks/20_sound.py 里用 loop=True 播它。
+# 想让循环无缝，记谱的最后一格最好正好落在拍子上 —— 这个文件是 64 格整。
+
+### meta
+bpm = 132
+steps = 4
+sample_rate = 44100
+volume = 0.85
+title = 沙盘主题
+
+# ---- 主旋律：八分音符，两小节一句 ----
+### track lead
+wave = pulse
+duty = 0.25
+volume = 0.26
+attack = 0.004
+decay = 0.26
+notes = A4 . C5 . E5 . C5 . | E5 . C5 . A4 . . . | F4 . A4 . C5 . A4 . | C5 . A4 . F4 . . . | C5 . E5 . G5 . E5 . | G5 . E5 . C5 . . . | B4 . D5 . G5 . D5 . | G5 . D5 . B4 . . .
+
+# ---- 低音：每小节一个长音 ----
+### track bass
+wave = triangle
+volume = 0.34
+attack = 0.006
+decay = 0.9
+notes = A2 - - - - - - - - - - - - - - - | F2 - - - - - - - - - - - - - - - | C3 - - - - - - - - - - - - - - - | G2 - - - - - - - - - - - - - - -
+
+# ---- 打点：每拍一下，噪声当 hi-hat ----
+### track hat
+wave = noise
+volume = 0.06
+attack = 0.001
+decay = 0.035
+notes = C4 . . . C4 . . . C4 . . . C4 . . . | C4 . . . C4 . . . C4 . . . C4 . . . | C4 . . . C4 . . . C4 . . . C4 . . . | C4 . . . C4 . . . C4 . . . C4 . . .

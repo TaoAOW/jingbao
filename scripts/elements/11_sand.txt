@@ -1,0 +1,6 @@
+#! element-ascii v1
+#
+# 沙子（sand）—— 粉末的代表
+# fall=2 每 tick 最多下落 2 格；slide=0.75 被挡时 75% 概率斜滑，
+# 这就是「休止角」：调到 0 堆成柱，调到 1 摊成饼。
+/sand/powder/C4B078/1600/22/2/1/0.75/0/0/air/0/0.1/0.2/0/0/mineral,granular

@@ -1,0 +1,23 @@
+# 史莱姆起跳的「啵」声
+#
+# 两个音上行 + 三角波，听起来就是弹了一下。
+
+### meta
+bpm = 300
+steps = 4
+sample_rate = 44100
+title = 起跳
+
+### track boing
+wave = triangle
+volume = 0.55
+attack = 0.002
+decay = 0.16
+notes = C4 - | G4 - | - .
+
+### track click
+wave = noise
+volume = 0.10
+attack = 0.001
+decay = 0.03
+notes = C4 . | . . | . .

@@ -1,0 +1,16 @@
+# 岩浆遇水的「嘶——」声
+#
+# 纯噪声 + 慢衰减。噪声是确定性的（种子固定），所以每次合成的字节完全一样。
+
+### meta
+bpm = 160
+steps = 4
+sample_rate = 44100
+title = 嘶嘶声
+
+### track steam
+wave = noise
+volume = 0.30
+attack = 0.010
+decay = 0.55
+notes = C4 - - - | - - - - | - - - -

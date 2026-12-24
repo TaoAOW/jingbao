@@ -1,0 +1,6 @@
+#! element-ascii v1
+#
+# 荧光菇（mushroom）—— 繁茂洞穴里的灯
+# 第一个真正用上 glow 的元素：渲染层把它的青色晕染到周围 2 格，
+# 所以洞里不用火把也能看见。
+/mushroom/solid/3FA88F/700/18/1/1/0.6/0/0/air/0.35/0/0.1/0/0.55/organic,glow,lush

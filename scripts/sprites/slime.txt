@@ -1,0 +1,51 @@
+# 史莱姆的「图集」
+#
+# 注意：图集里**没有图片**，只有 ASCII 码。字符 → 颜色 的对应关系写在下面的
+# palette 节；解析在内核（src/sprite/atlas.rs），规范见 docs/ASCII图集规范.md。
+#
+# 帧命名遵循约定 <clip>_<序号>：内核会自动把 idle_0 / idle_1 归成 "idle" 这一组，
+# hop_0 归成 "hop" 这一组 —— 所以行为脚本里连 clips 都不用写。
+#
+# 改这个文件 → 游戏里按 F5 → 立刻看到新造型，不用重新编译，也**不会丢实例**。
+#
+# 画法约定：
+#   '.' 是透明（**用可见字符而不是空格**，因为很多编辑器保存时会清掉行尾空格，
+#       那会把右边缘的像素悄悄吃掉）
+#   每帧的宽度可以不一样，解析时会自动补齐到整张图集的最大宽/高，左上角对齐
+
+### meta
+fps = 6
+
+### palette
+'.' = none
+'o' = #2c7a4b        # 深绿描边
+'O' = #4fc47a        # 身体
+'*' = #9df0b8        # 高光
+'=' = #14251a        # 眼睛
+
+### frame idle_0
+..ooooooo..
+.oOOOOOOOo.
+.oO*OOO*Oo.
+.oO=*O*=Oo.
+.oOO***OOo.
+.oOOOOOOOo.
+..ooooooo..
+
+### frame idle_1
+...........
+..ooooooo..
+.oOOOOOOOo.
+.oO=*O*=Oo.
+.oOO***OOo.
+.oOOOOOOOo.
+..ooooooo..
+
+### frame hop_0
+...ooooo...
+..oOOOOOo..
+.oO*OOO*Oo.
+.oO=*O*=Oo.
+.oO*****Oo.
+.oOOOOOOOo.
+..ooooooo..

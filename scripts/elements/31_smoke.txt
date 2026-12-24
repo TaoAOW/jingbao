@@ -1,0 +1,5 @@
+#! element-ascii v1
+#
+# 烟（smoke）—— 上升后自己消散
+# life=180 之后变回 air（内置真空，id 恒为 0；air/empty/void 都是它）。
+/smoke/gas/48484E/3/20/1/0.45/0.6/0/180/air/0/0/0.5/0/0/gas

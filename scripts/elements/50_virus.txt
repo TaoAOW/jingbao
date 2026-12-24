@@ -1,0 +1,7 @@
+#! element-ascii v1
+#
+# 病毒（virus）—— 用 Python 行为回调写的元素
+# 数据只有这一行；扩散/吃植物/自灭的真实逻辑在 hooks/45_virus.py 的
+# @behavior("virus", interval=6) 里。
+# 性能警告：挂行为的元素所在区块会一直保持活跃，所以这类元素只能「数量不多」。
+/virus/solid/D640B4/900/20/1/1/0.6/0/0/air/0/0/0.5/0/0/organic,alive
